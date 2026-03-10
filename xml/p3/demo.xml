@@ -67,9 +67,11 @@
         <p>
             <div class="sc_item small"
             onclick="createobjwindow('https://demo.wzq02.top/hdr-vid-test','hdr-vid-test')"
+            style="background-image: url('./assets/images/thumb/hdrvid.webp')"
             >
                 <div class="sc_i_title">HDR 视频播放测试</div>
-            </div>
+            </div><br>
+            测试你设备的 HDR 视频播放能力。
         </p>
     </div>
 </div>

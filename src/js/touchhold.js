@@ -12,10 +12,13 @@ function cp_th(){
     let th_tim1,thh_stat
     let thon_styl = "transition:none;animation:flick .07s infinite"
     let hold_time = 3
+    let accmulated_hold_time = 0
+    let last_hold_start = 0
+
     th.onmouseup = () => {t_clickup()}
     th.onmousedown = () => {t_clickdown()}
     th.ontouchend = () => {t_clickup()}
-    th.ontouchstart = () => {t_clickdown()}
+    th.ontouchstart = (e) => {e.preventDefault();t_clickdown()}
     th.ondragstart = (e) => {e.preventDefault()}
     function t_clickup() {
         if (!th_state) {
@@ -24,6 +27,7 @@ function cp_th(){
             th_tim1 = setTimeout(()=>{th.style = "";th_state = 0},5000)
         }
         if (th_state == 2) {
+            accmulated_hold_time += (new Date().getTime() - last_hold_start)
             th.style = "transition:none;opacity:.25"
             thh_stat = 0
         }
@@ -37,7 +41,11 @@ function cp_th(){
             t6.style = "display:block;animation:th_anim1 "+hold_time+"s linear"
             th_state = 2
             thh_stat = 1
+            last_hold_start = new Date().getTime()
             setTimeout(()=>{th.style = "transition:.15s";t6.style = "";th_state = 3;
+                if (accmulated_hold_time >= hold_time*333) {
+                    thh_stat = 2
+                }
                 if (!thh_stat) {
                     setTimeout(()=>{th.style = "";th_state = 0;tri_setup()},1000)
                 } else {
@@ -48,6 +56,7 @@ function cp_th(){
             document.getElementById("thad_riser").play()
         }
         if (th_state == 2) {
+            last_hold_start = new Date().getTime()
             th.style = thon_styl
             thh_stat = 1
         }
