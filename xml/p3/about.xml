@@ -4,7 +4,7 @@
         <h1>关于本站</h1>
         <p>个人主页，同时也是我乱写的练手网站。主要用来展示我在各个社交平台的账号啥的。</p>
         <br><hr><br>
-        <h2>友情链接</h2>
+        <h2>友情链接<img class="clickable_icon" style="left:6px;top:2px" src="/assets/icons/mdi/information.svg" onclick="createmdwindow('info_friendlink')"/></h2>
         以下是我认识的一些内容创作者：
         <div id="friend_sites">
             <a href="https://aira.cafe/"><div class="frs_item" title="AIRA CAFE">
@@ -13,7 +13,7 @@
             <a href="https://space.bilibili.com/4675183"><div class="frs_item">
                 <img src="https://img.wzq02.top/upl/65898cf59f22ac2d10a9d8b5d687b878.webp" /><span>心水湛清</span>
             </div></a>
-            <a href="https://jazzwhom.top/"><div class="frs_item">
+            <a href="https://passthem.top/"><div class="frs_item">
                 <img src="https://avatars.githubusercontent.com/u/41777213" /><span>Passthem</span>
             </div></a>
             <a href="https://megakite.icu/"><div class="frs_item">

@@ -1,0 +1,65 @@
+<img class="p3_iconbg" src="/assets/icons/mdi/server-minus.svg" />
+<div id="container2">
+    <div id="shortcuts_container">
+        <h1>OneDrive</h1>
+        <hr style="margin-bottom: 24px">
+        <p>
+            <a href="https://wzq02.top/redirect/onedrive_msft/otomad"><div class="sc_item small"
+            style="background-image: url('./assets/images/thumb/fs_otomad.webp')">
+                <div class="sc_i_title">视频稿件&nbsp;|&nbsp;音 MAD</div>
+            </div></a><br>
+            我的音 MAD 视频存档库，其中包括我已于公开视频网站删掉 / 被下架的作品。
+        </p>
+        <p>
+            <a href="https://wzq02.top/redirect/onedrive_msft/shorts"><div class="sc_item small"
+            style="background-image: url('./assets/images/thumb/fs_shorts.webp')">
+                <div class="sc_i_title">视频稿件&nbsp;|&nbsp;小短片</div>
+            </div></a><br>
+            各种乱七八糟的<s>脑洞</s>小短片，有些是未在视频网站公开投稿的（小声）。
+        </p>
+        <p>
+            <a href="https://wzq02.top/redirect/onedrive_msft/liverec"><div class="sc_item small"
+            style="background-image: url('./assets/images/thumb/fs_liverec.webp')">
+                <div class="sc_i_title">视频存档&nbsp;|&nbsp;录播</div>
+            </div></a><br>
+            大部分是音 MAD 社群活动的直播录像，附有直播原始弹幕。这些视频也有投稿在我的 <a href='https://space.bilibili.com/568299236/'>B 站小号</a>上。
+        </p>
+        <p>
+            <a href="https://wzq02.top/redirect/onedrive_msft"><div class="sc_item small"
+            style="background-image: url('./assets/images/thumb/1drive.webp')">
+                <div class="sc_i_title">除此之外……</div>
+            </div></a><br>
+            我 OneDrive 盘的所有共享文件，除了以上提到的那些，还包括软件资源、小花絮、视频素材等。
+        </p>
+        <br>
+        <h1>其他网盘</h1>
+        <hr>
+        <p>
+            <a href="https://fs2.wzq02.top/"><div class="sc_item small"
+            style="background-image: url('./assets/images/thumb/fs2.webp')">
+                <div class="sc_i_title">旧版文件服务器</div>
+            </div></a><br>
+            之前在本站服务器上也搭建过一个网盘，不过因为本站服务器存储空间太小，我就没怎么去用了。
+        </p>
+    </div>
+</div>
+<style>
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details {
+  overflow: hidden;
+}
+
+details::details-content {
+  transition: height 0.3s ease, opacity 0.3s ease;
+  height: 0;
+  opacity: 0;
+}
+
+details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+</style>
