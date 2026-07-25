@@ -19,6 +19,9 @@
 #xp_close:active{
     opacity: 0.2 !important;
 }
+#xp_close.invisible {
+    opacity: 0 !important;
+}
 .wn_text.p3 {
     position: absolute !important;
     top: 0px;
@@ -50,4 +53,9 @@
     .wn_text.p3 {
         left: calc(50vw - 536px);
     }
+}
+
+/* 统一定义需要向上浮动出现的动画效果 */
+.auto-fade-in-up {
+  animation: lnkshowup 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; 
 }

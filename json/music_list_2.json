@@ -1,0 +1,118 @@
+{
+    "song_list": {
+        "1": {
+            "title": "xaev - a future funk you can't dance out",
+            "prefix": "netease",
+            "url": "2026534777"
+        },
+        "2": {
+            "title": "Porter Robinson - Something Comforting",
+            "prefix": "netease",
+            "url": "1427889071"
+        },
+        "3": {
+            "title": "Two Door Cinema Club - This Is The Life",
+            "prefix": "netease",
+            "url": "19610378"
+        },
+        "4": {
+            "title": "ヰ世界情緒 - 僕らの記憶を掠わないで",
+            "prefix": "netease",
+            "url": "2137997391"
+        },
+        "5": {
+            "title": "kamome sano / 月島春果 - ヨミビトシラズ",
+            "prefix": "netease",
+            "url": "2110359752"
+        },
+        "6": {
+            "title": "Neko Hacker / 利香 - Sweet Dreams",
+            "prefix": "netease",
+            "url": "1436948976"
+        },
+        "7": {
+            "title": "deadmau5 - Jaded",
+            "prefix": "netease",
+            "url": "2638501853"
+        },
+        "8": {
+            "title": "フロクロ - ビビビビ",
+            "prefix": "netease",
+            "url": "2038173107"
+        },
+        "9": {
+            "title": "佐藤直之 - being torn the sky",
+            "prefix": "netease",
+            "url": "32507757"
+        },
+        "10": {
+            "title": "かめりあ - flower of wilderness",
+            "prefix": "netease",
+            "url": "477215576"
+        },
+        "11": {
+            "title": "Neko Hacker / ななひら - Magical Girl",
+            "prefix": "netease",
+            "url": "1413780861"
+        },
+        "12": {
+            "title": "Virtual Riot - Reconnect",
+            "prefix": "netease",
+            "url": "2631571641"
+        },
+        "13": {
+            "title": "r-906 / 初音ミク - パノプティコン",
+            "prefix": "netease",
+            "url": "2055244250"
+        },
+        "14": {
+            "title": "重音テト / マサラダ - ちっちゃな私",
+            "prefix": "netease",
+            "url": "2084302199"
+        },
+        "15": {
+            "title": "Mr. Bill / Au5 - The Recency Effect",
+            "prefix": "netease",
+            "url": "2120026916"
+        },
+        "16": {
+            "title": "ODESZA - Meridian",
+            "prefix": "netease",
+            "url": "1329664858"
+        },
+        "17": {
+            "title": "Woody Jackson - Outlaws From The West",
+            "prefix": "netease",
+            "url": "1378048824"
+        },
+        "18": {
+            "title": "Lily / niki - WAVE",
+            "prefix": "netease",
+            "url": "27562551"
+        },
+        "19": {
+            "title": "Fred again.. / Duskus / Four Tet / Joy Anonymous / Skrillex - glow",
+            "prefix": "netease",
+            "url": "2625428986"
+        },
+        "20": {
+            "title": "Kirara Magic / Shion - Colors (feat. Shion)",
+            "prefix": "netease",
+            "url": "1419449691"
+        },
+        "21": {
+            "title": "かめりあ / ななひら - comet-chaser (lemmon*remake)",
+            "prefix": "netease",
+            "url": "2757926141"
+        },
+        "22": {
+            "title": "Such / Mameyudoufu - ENDLESS CIDER",
+            "prefix": "netease",
+            "url": "1490922046"
+        }
+    },
+    "prefix": {
+        "demo": "https://demo.wzq02.top/otm_demos_ogg/",
+        "netease": "https://music.163.com/song/media/outer/url?id="
+    }
+}

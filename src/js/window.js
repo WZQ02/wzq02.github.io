@@ -109,6 +109,11 @@ function createwindow(id,isclosbtn,size,outlook,isdrag,allowfscr,src_dom) {
     }
     wn.focus()
     wn.click()
+    //fade existing xp_close
+    let xpc = document.getElementById("xp_close")
+    if (xpc) {
+        xpc.classList.add("invisible")
+    }
 }
 // destroy window.
 function destroywindow(instant) {
@@ -118,6 +123,11 @@ function destroywindow(instant) {
         //document.body.removeChild(wn)
         bg.removeChild(wn)
         document.body.removeChild(bg)
+        //restore existing xp_close
+        let xpc = document.getElementById("xp_close")
+        if (xpc) {
+            xpc.classList.remove("invisible")
+        }
     }
     if (instant) {
         rm()
@@ -140,25 +150,47 @@ function window_fullscreen() {
     }
 }
 
+// create website element.
+function createwebel(url,name,type,appendto,altstyle) {
+    const style = "position:relative;top:-56px;width:100%;height:100%;border-radius:4px"
+    if (type == 0) { //iframe
+        const ifr = document.createElement("iframe")
+        ifr.src = url
+        ifr.style = altstyle || style
+        ifr.name = name
+        appendto.appendChild(ifr)
+    } else { //object
+        const obj1 = document.createElement("object")
+        obj1.data = url
+        obj1.style = altstyle || style
+        obj1.name = name
+        obj1.type = "text/html"
+        appendto.appendChild(obj1)
+    }
+}
+
 // create iframe window.
 function createiframewindow(url,name) {
     createwindow("iframe_w",1,2,0,0,1,0,0)
-    const ifr = document.createElement("iframe")
+    /*const ifr = document.createElement("iframe")
     ifr.src = url
     ifr.style = "position:relative;top:-56px;width:100%;height:100%;border-radius:4px"
     ifr.name = name
-    document.getElementsByClassName("window")[0].appendChild(ifr)
+    document.getElementsByClassName("window")[0].appendChild(ifr)*/
+    createwebel(url,name,0,document.getElementsByClassName("window")[0])
 }
 // create object window.
 function createobjwindow(url,name) {
     createwindow("object_w",1,2,0,0,1,0,0)
-    const obj1 = document.createElement("object")
+    /*const obj1 = document.createElement("object")
     obj1.data = url
     obj1.style = "position:relative;top:-56px;width:100%;height:100%;border-radius:4px"
     obj1.name = name
     obj1.type = "text/html"
-    document.getElementsByClassName("window")[0].appendChild(obj1)
+    document.getElementsByClassName("window")[0].appendChild(obj1)*/
+    createwebel(url,name,1,document.getElementsByClassName("window")[0])
 }
+
 // create alert.
 function createalert(content,height) {
     createwindow("alert",1,0,1,1,0)

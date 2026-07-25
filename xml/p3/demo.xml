@@ -3,21 +3,12 @@
     <div id="shortcuts_container">
         <p>
             <div class="sc_item small"
-            onclick="createobjwindow('https://wzq02.top/otomader-sites','otomader-sites')"
-            style="background-image: url('./assets/images/thumb/otm_stc.webp')"
+            onclick="window.location.href='https://67rhythm.wzq02.top/'"
+            style="background-image: url('./assets/images/thumb/67rhythm.webp')"
             >
-                <div class="sc_i_title" style="font-kerning:none">音 MAD 作者网站收集</div>
+                <div class="sc_i_title" style="font-family: Comic Sans MS;">67Rhythm</div>
             </div><br>
-            各个音 MAD 相关人士和音 MAD 在线社团的网站。
-        </p>
-        <p>
-            <div class="sc_item small"
-            onclick="window.location.href='https://ottohzys.wzq02.top/'"
-            style="background-image: url('./assets/images/thumb/ottohz.webp')"
-            >
-                <div class="sc_i_title">在线生成电棍鬼叫</div>
-            </div><br>
-            电棍鬼叫活字印刷生成网站。修改自 <a href='https://github.com/sakaneko117/HUOZI'>sakaneko117/HUOZI</a> 项目，相比原版新增了一些原声大碟。
+            一个非常<span title="six seven🫳🫴"> 67 </span>的音乐游戏。（请在手机上游玩！）
         </p>
         <p>
             <div class="sc_item small"
@@ -39,12 +30,48 @@
         </p>
         <p>
             <div class="sc_item small"
+            onclick="window.location.href='https://ottohzys.wzq02.top/'"
+            style="background-image: url('./assets/images/thumb/ottohz.webp')"
+            >
+                <div class="sc_i_title">在线生成电棍鬼叫</div>
+            </div><br>
+            电棍鬼叫活字印刷生成网站。修改自 <a href='https://github.com/sakaneko117/HUOZI'>sakaneko117/HUOZI</a> 项目，相比原版新增了一些原声大碟。
+        </p>
+        <p>
+            <div class="sc_item small"
             onclick="window.location.href='https://demo.wzq02.top/eatltx'"
             style="background-image: url('./assets/images/thumb/eatltx.webp')"
             >
                 <div class="sc_i_title">吃掉李大鸟</div>
             </div><br>
             日死李大鸟（魔改“吃掉小鹿乃”）。修改自 <a href="https://github.com/arcxingye/EatKano">arcxingye/EatKano</a>。
+        </p>
+        <p>
+            <div class="sc_item small"
+            onclick="createobjwindow('https://wzq02.top/otomader-sites','otomader-sites')"
+            style="background-image: url('./assets/images/thumb/otm_stc.webp')"
+            >
+                <div class="sc_i_title" style="font-kerning:none">音 MAD 作者网站收集</div>
+            </div><br>
+            各个音 MAD 相关人士和音 MAD 在线社团的网站。
+        </p>
+        <p>
+            <div class="sc_item small"
+            onclick="window.location.href='https://demo.wzq02.top/not_a_console'"
+            style="background-image: url('./assets/images/thumb/notaconsole.webp')"
+            >
+                <div class="sc_i_title">not a console</div>
+            </div><br>
+            一个可以多人联机的 JavaScript 控制台（？。
+        </p>
+        <p>
+            <div class="sc_item small"
+            onclick="window.location.href='https://demo.wzq02.top/cloud'"
+            style="background-image: url('./assets/images/thumb/thecloud.webp')"
+            >
+                <div class="sc_i_title">捏捏云</div>
+            </div><br>
+            一片可以捏着玩（？）的彩色云朵。
         </p>
         <p>
             <div class="sc_item small"

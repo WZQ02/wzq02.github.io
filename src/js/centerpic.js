@@ -215,6 +215,20 @@ function cp_addprop() {
 }
 cp_addprop();
 
+//获取歌单
+lb_list = {}
+get_lb_list()
+function get_lb_list() {
+    let req = new XMLHttpRequest()
+    req.open("get", "/json/music_list.json")
+    req.send(null)
+    req.onload = () => {
+        if (req.status == 200) {
+            lb_list = JSON.parse(req.responseText)
+        }
+    }
+}
+
 let liubing_status=0,lbsb_autoremove,lbaudio,lbtrigger=0,lbm,lbn,dj=document.querySelector("#front_9").childNodes[1];
 function liubing_trigger() {
     let wait = 400
@@ -244,9 +258,9 @@ function liubing(custom_music_url) {
         lbaudio.autoplay = 1;
         lbaudio.id = "ct_aud"
         //lbaudio.loop = 1;因为启用了自动切歌，不循环
-        let rand2;
+        let rand2,slist = lb_list["song_list"];
         while (true) {
-            rand2 = Math.ceil(Math.random()*9);
+            rand2 = Math.ceil(Math.random()*Object.keys(slist).length);
             if (window.randprev2 != rand2) {
                 break;
             }
@@ -257,45 +271,10 @@ function liubing(custom_music_url) {
             lbaudio.src = custom_music_url;
             createliubingspan("♫&nbsp;&nbsp;"+custom_music_url);
         } else {
-            let aud_src_prefix = "https://demo.wzq02.top/otm_demos_ogg/";
-            switch (rand2) {
-                case 1:
-                    lbaudio.src = aud_src_prefix+"dabig_dance.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;Dabig Dance.mp4");
-                    break;
-                case 2:
-                    lbaudio.src = aud_src_prefix+"o108rocket.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;电棍：all in ♿你爸↑♿火箭少女♿♿♿丶");
-                    break;
-                case 3:
-                    lbaudio.src = aud_src_prefix+"otto_control.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;电棍：思喂！♿控制♿♿（Mind Control）");
-                    break;
-                case 4:
-                    lbaudio.src = aud_src_prefix+"gun_it_up_unfinished.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;电棍：Give It Up♿（未完成）");
-                    break;
-                case 5:
-                    lbaudio.src = aud_src_prefix+"luv_the_giaoatic.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;Luv the GIAOatic???");
-                    break;
-                case 6:
-                    lbaudio.src = aud_src_prefix+"invitation_from_mr_aniki.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;Invitation From Mr.Aniki♂");
-                    break;
-                case 7:
-                    lbaudio.src = aud_src_prefix+"nigga.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;ruma");
-                    break;
-                case 8:
-                    lbaudio.src = aud_src_prefix+"glitch_otto.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;【ottomania:2023】Glitch♿OTTO♿");
-                    break;
-                case 9:
-                    lbaudio.src = aud_src_prefix+"what_is_hitech_unfinished.ogg";
-                    createliubingspan("♫&nbsp;&nbsp;What♿is♿Hitech?（未完成）");
-                    break
-            }
+            let song = lb_list["song_list"][rand2]
+            lbaudio.src = lb_list["prefix"][song["prefix"]]+song["url"]
+            createliubingspan("♫&nbsp;&nbsp;"+song["title"])
+            console.log("♫ "+song["title"])
             lbaudio.addEventListener("timeupdate",function(){
                 if (lbaudio.duration - lbaudio.currentTime <=.2) {//当前音频结束时，自动触发两次liubing以切换到另一首
                     liubing();liubing()
@@ -321,7 +300,7 @@ function createliubingspan(title) {
     abspan2.style.animation = "appear .25s 1";
     abspan2.id = "liubingspan";
     document.getElementsByClassName("rt_title")[0].appendChild(abspan2);
-    lbsb_autoremove = setTimeout(function(){removeliubingspan()},5000)
+    lbsb_autoremove = setTimeout(function(){removeliubingspan()},10000)
 }
 function removeliubingspan() {
     clearTimeout(lbsb_autoremove);

@@ -1,0 +1,73 @@
+{
+    "song_list": {
+        "1": {
+            "title": "Dabig Dance.mp4",
+            "prefix": "demo",
+            "url": "dabig_dance.ogg"
+        },
+        "2": {
+            "title": "电棍：all in ♿你爸↑♿火箭少女♿♿♿丶",
+            "prefix": "demo",
+            "url": "o108rocket.ogg"
+        },
+        "3": {
+            "title": "电棍：思喂！♿控制♿♿（Mind Control）",
+            "prefix": "demo",
+            "url": "otto_control.ogg"
+        },
+        "4": {
+            "title": "电棍：Give It Up♿（未完成）",
+            "prefix": "demo",
+            "url": "gun_it_up_unfinished.ogg"
+        },
+        "5": {
+            "title": "Luv the GIAOatic???",
+            "prefix": "demo",
+            "url": "luv_the_giaoatic.ogg"
+        },
+        "6": {
+            "title": "Invitation From Mr.Aniki♂",
+            "prefix": "demo",
+            "url": "invitation_from_mr_aniki.ogg"
+        },
+        "7": {
+            "title": "ruma",
+            "prefix": "demo",
+            "url": "nigga.ogg"
+        },
+        "8": {
+            "title": "【ottomania:2023】Glitch♿OTTO♿",
+            "prefix": "demo",
+            "url": "glitch_otto.ogg"
+        },
+        "9": {
+            "title": "What♿is♿Hitech?（未完成）",
+            "prefix": "demo",
+            "url": "what_is_hitech_unfinished.ogg"
+        },
+        "10": {
+            "title": "Passthem feat.坏枪 - 朝霞和晚霞都消失不见",
+            "prefix": "demo2",
+            "url": "glow_fade_away.ogg"
+        },
+        "11": {
+            "title": "Passthem - 照进房间里的光",
+            "prefix": "demo2",
+            "url": "lights_in_the_room.ogg"
+        },
+        "12": {
+            "title": "dumb_cmd - 对面Sobrem转起来了",
+            "prefix": "demo2",
+            "url": "slic_hertz.ogg"
+        },
+        "13": {
+            "title": "海绵宝宝宇月儿 - 𝑹𝒂𝒏𝒅𝒐𝒎[!？]",
+            "prefix": "demo2",
+            "url": "random.ogg"
+        }
+    },
+    "prefix": {
+        "demo": "https://demo.wzq02.top/otm_demos_ogg/",
+        "demo2": "https://demo.wzq02.top/otm_demos_ogg/from_people_i_know/"
+    }
+}

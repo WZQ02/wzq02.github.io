@@ -38,18 +38,23 @@ function xmlpage(name,func) {
     loadbarstart()
     // render xml.
     let req = new XMLHttpRequest()
-    req.open("get", "/xml/"+name+".xml")
-    req.send(null)
-    req.onload = () => {
-        if (req.status == 200) {
-            //去除loadingbar
-            loadbarend()
-            renderxmlpage(req.responseText,func)
-            // reload i18n.
-            window.i18nextify.forceRerender()
-        } else {
-            renderxmlpage("<h2>没有找到指定的文档……(ﾟДﾟ≡ﾟдﾟ)!?</h2>")
+    if (name) {
+        req.open("get", "/xml/"+name+".xml")
+        req.send(null)
+        req.onload = () => {
+            if (req.status == 200) {
+                //去除loadingbar
+                loadbarend()
+                renderxmlpage(req.responseText,func)
+                // reload i18n.
+                window.i18nextify.forceRerender()
+            } else {
+                renderxmlpage("<h2>没有找到指定的文档……(ﾟДﾟ≡ﾟдﾟ)!?</h2>")
+            }
         }
+    } else {
+        loadbarend()
+        //renderxmlpage("",func)
     }
 }
 function destroyxmlpage(instant) {
@@ -95,4 +100,10 @@ function kbd_desxml_ifexist(event) {
         document.body.removeEventListener('keydown', kbd_desxml_ifexist)
         destroyxmlpage()
     }
+}
+
+// create iframe p3.
+function createiframexmlpage(url,name) {
+    xmlpage(null,"()=>{}")
+    createwebel(url,name,0,document.getElementById("xmlpage"),"position:relative;top:0px;width:100%;height:100%;border:0px")
 }
