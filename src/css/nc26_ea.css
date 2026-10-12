@@ -1,0 +1,44 @@
+#black_card {
+    position: fixed;
+    width: 384px;
+    height: 230px;
+    box-sizing: border-box;
+    background-color: #070707;
+    border: 1px solid #333;
+    left: calc(100vw - 24px);
+    bottom: 67px;
+    transform: rotate(40deg);
+    transform-origin: center;
+    touch-action: none;
+    user-select: none;
+    overflow: hidden;
+    z-index: 10;
+    will-change: left, top, width, height, transform;
+    transition: border 200ms ease;
+}
+#black_card img {
+    -webkit-user-drag: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 260ms cubic-bezier(.22, 1, .36, 1);
+}
+#black_card iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+    transition: opacity 420ms cubic-bezier(.22, 1, .36, 1);
+}
+#black_card.is-opening img { opacity: 0; }
+#black_card.is-open iframe { opacity: 1; }
+#black_card.is-open { cursor: default; }
+#black_card:hover {
+    border: 1px solid #777;
+}
+#black_card:active {
+    border: 1px solid #fff;
+}

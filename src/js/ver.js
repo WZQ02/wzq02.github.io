@@ -22,4 +22,5 @@ function about_printver() {
         avs[i].classList.add("loading")
         avs[i].addEventListener('load',()=>{avs[i].classList.remove("loading")})
     }
+    ncea()
 }

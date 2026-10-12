@@ -14,7 +14,7 @@
     padding: 16px;
     opacity: .5;
     transition: .25s;
-    z-index: 5;
+    z-index: 15;
 }
 #xp_close:active{
     opacity: 0.2 !important;
