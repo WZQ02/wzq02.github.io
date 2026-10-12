@@ -154,10 +154,6 @@ pic_swipe.on('swiperight', function() {
     cp_pos_changeall(2)
     click_record()
 })
-pic_swipe.on('swiperight', function() {
-    cp_pos_changeall(2)
-    click_record()
-})
 let pic_swipe_2 = new Hammer(document.getElementById("centerpic_container"))
 pic_swipe_2.get('swipe').set({direction: Hammer.DIRECTION_VERTICAL})//允许上下滑动
 pic_swipe_2.on('swipedown', function() {
@@ -259,11 +255,13 @@ function liubing(custom_music_url) {
         lbaudio.id = "ct_aud"
         //lbaudio.loop = 1;因为启用了自动切歌，不循环
         let rand2,slist = lb_list["song_list"];
-        while (true) {
-            rand2 = Math.ceil(Math.random()*Object.keys(slist).length);
-            if (window.randprev2 != rand2) {
-                break;
-            }
+        let slist_len = slist ? Object.keys(slist).length : 0;
+        if (slist_len > 1) {//避免连续抽到同一首
+            do {
+                rand2 = Math.floor(Math.random()*slist_len)+1;
+            } while (rand2 == window.randprev2);
+        } else if (slist_len == 1) {//只有一首歌时不随机
+            rand2 = 1;
         }
         let randprev = rand2;
         window.randprev2 = randprev;
@@ -271,7 +269,12 @@ function liubing(custom_music_url) {
             lbaudio.src = custom_music_url;
             createliubingspan("♫&nbsp;&nbsp;"+custom_music_url);
         } else {
-            let song = lb_list["song_list"][rand2]
+            if (slist_len == 0) {//歌单为空或未加载完成，停止播放
+                liubing_status = 0;
+                dj.style.animation = "";
+                return;
+            }
+            let song = slist[rand2]
             lbaudio.src = lb_list["prefix"][song["prefix"]]+song["url"]
             createliubingspan("♫&nbsp;&nbsp;"+song["title"])
             console.log("♫ "+song["title"])
@@ -393,7 +396,7 @@ function create_statistic_entry() {
     a.title = "查看统计信息";
     a.onmousedown = function(){display_cp_click_statistics()};
     let a2 = document.createElement("div");
-    a2.class = "othlnk";
+    a2.className = "othlnk";
     let a3 = document.createElement("span");
     a3.innerText = "查看统计信息";
     a2.appendChild(a3);

@@ -2,12 +2,22 @@ var visited = localStorage.getItem('visited');//是否第一次访问本站
 if (visited == null) {
     localStorage.setItem('visited',"1");
 }
-var lbiv = setInterval(function(){
-    if (window.i18nextify.i18next.isInitialized) {
-        document.getElementsByClassName('rt_title')[0].childNodes[1].style = "animation:appear .25s"
-        clearInterval(lbiv)
+//i18n 初始化完成后显示右上角标题（事件回调代替轮询）
+function show_rt_title() {
+    document.getElementsByClassName('rt_title')[0].childNodes[1].style = "animation:appear .25s"
+}
+(function wait_i18n() {
+    var i18n = window.i18nextify && window.i18nextify.i18next;
+    if (!i18n) {//i18next 实例尚未创建，稍后重试
+        setTimeout(wait_i18n,50)
+        return
     }
-},200)
+    if (i18n.isInitialized) {
+        show_rt_title()
+    } else {
+        i18n.on('initialized',show_rt_title)
+    }
+})()
 
 var lock_lnk = 1;//引入锁，避免动画结束前重复otherlinks淡入或淡出动作
 var showlt = "";
@@ -103,20 +113,13 @@ function scrolltopage1a() {//返回上页
     document.getElementsByClassName('rt_title')[0].classList.remove('inpage2')
 }
 var scrollFunc = function(e) {//检测鼠标滚轮
-    e=e || window.event;
-    var seccurrent = document.getElementsByClassName("secdisplay")[0];
-    if (e.wheelDelta < 0) {//IE/Opera/Chrome，鼠标向下滑动
+    if (e.deltaY > 0) {//鼠标向下滑动
         setTimeout(function(){scrolltopage2();},0);
-    } else if (e.wheelDelta > 0) {//鼠标向上滑动
-        scrolltopage1();
-    } else if (e.detail > 0) {//Firefox，鼠标向下滑动
-        setTimeout(function(){scrolltopage2();},0);
-    } else if (e.detail < 0) {//鼠标向上滑动
+    } else if (e.deltaY < 0) {//鼠标向上滑动
         scrolltopage1();
     }
 }
-document.querySelector('#main').addEventListener('DOMMouseScroll',scrollFunc,false);//注册事件(Firefox)
-document.querySelector('#main').onmousewheel = scrollFunc;//IE/Opera/Chrome
+document.querySelector('#main').addEventListener('wheel',scrollFunc,{passive: true});
 
 if (window.location.hostname.indexOf('.github.io')!=-1) {
     window.addEventListener('load',function(){
