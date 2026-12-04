@@ -47,11 +47,17 @@ function chglang() {
         tl = 'zh'
     }
     localStorage.setItem('i18nextLng',tl)
+    document.body.classList.add("langswitching")//切换期间页面模糊
+    var unblur = function(){document.body.classList.remove("langswitching")}
     window.i18nextify.init();
     var getlangfil = new XMLHttpRequest();
     getlangfil.open("get", "locales/"+tl+"/translation.json")
     getlangfil.send(null);
-    getlangfil.onload = function(){setTimeout(function(){window.i18nextify.forceRerender()},50)}
+    getlangfil.onload = function(){setTimeout(function(){
+        window.i18nextify.forceRerender()
+        setTimeout(unblur,150)//等重渲染完成后再恢复清晰
+    },100)}//延迟到模糊动画（0.15s）结束后再切换文字
+    getlangfil.onerror = unblur;//加载失败也要恢复清晰
 }
 
 var lock1 = 1;//引入锁，避免动画结束前重复上下页切换动作
@@ -121,10 +127,8 @@ var scrollFunc = function(e) {//检测鼠标滚轮
 }
 document.querySelector('#main').addEventListener('wheel',scrollFunc,{passive: true});
 
+//镜像站提示 console.log 保留，title 后缀已统一收口到 p2l_gen.title_update()
 if (window.location.hostname.indexOf('.github.io')!=-1) {
-    window.addEventListener('load',function(){
-        document.title += i18nextify.i18next.t(" (Mirror)")
-    })
     if (navigator.language == "zh-CN") {
         console.log("您正在访问 WZQ\'02 的小站的镜像版本。主站地址为 https://wzq02.top/")
     } else {

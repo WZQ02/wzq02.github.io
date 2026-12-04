@@ -1,13 +1,18 @@
 * {
     font-family: "HarmonyOS Sans SC","Century Gothic","Noto Sans","Source Han Sans CN","Microsoft YaHei",微软雅黑,"Microsoft JhengHei","Segoe UI","Arial","黑体";
 }
-body { 
-    background: #ffffff; 
+body {
+    margin: 0;/*重置默认8px外边距：加filter模糊时body会成为#main的包含块，margin会导致布局偏移*/
+    background: #ffffff;
     overflow-x: hidden;
     overflow-y: hidden;
     user-select: none;
     -webkit-user-select: none;
-    transition: 0.25s;
+    transition: 0.25s, filter 0.15s;/*filter（模糊）单独0.15s，其余属性保持0.25s*/
+}
+body.langswitching {
+    /*语言切换时页面模糊，模糊过渡时长在body的transition中单独指定为0.15s*/
+    filter: blur(8px);
 }
 ::-webkit-scrollbar {
     width: 6px;

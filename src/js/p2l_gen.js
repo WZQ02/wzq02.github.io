@@ -54,6 +54,11 @@ function p2l_sc(name,func) {
 
 const default_title = "WZQ'02's site"
 const title_list = {"bl":"Blog","fs":"Files","pr":"Projects","de":"Games and Tools","ab":"About"}
+//镜像站后缀：只在 github.io 域名下追加
+const is_mirror = window.location.hostname.indexOf('.github.io')!=-1
+function mirror_suffix() {
+    return is_mirror ? " "+i18nextify.i18next.t("(Mirror)") : ""
+}
 
 function title_update() {
     let ptn = window.location.pathname
@@ -62,7 +67,9 @@ function title_update() {
         if (ptn != "/") {
             or_t = title_list[ptn.slice(1,3)]+" | " + default_title
         }
-        document.title = i18nextify.i18next.t(or_t)
+        document.title = i18nextify.i18next.t(or_t) + mirror_suffix()
     },50)
 }
+//首次加载时也走 title_update（保证镜像后缀不丢失，且与路由切换用同一逻辑）
+window.addEventListener('load',title_update)
 

@@ -22,6 +22,21 @@
 #xp_close.invisible {
     opacity: 0 !important;
 }
+.code_btn {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;/*与文字垂直居中，修复图标偏上*/
+    cursor: pointer;
+    opacity: 0.4;
+    background-image: url("/assets/icons/mdi/code-tags.svg");
+    transform: translateY(-2px);
+    transition: .25s;
+}
+.code_btn:active {
+    opacity: 0.2 !important;
+    filter: brightness(0.6);
+}
 .wn_text.p3 {
     position: absolute !important;
     top: 0px;
@@ -37,16 +52,22 @@
     opacity: .15;
 }
 @media (prefers-color-scheme: dark) {
-    #xp_close,.p3_iconbg {
+    #xp_close,.p3_iconbg,.code_btn {
         filter: invert(1);
     }
     .p3_iconbg {
         opacity: .05;
     }
+    .code_btn:active {
+        filter: invert(1) brightness(0.6);/*暗色下需保留invert，否则图标会隐形*/
+    }
 }
 @media (any-hover: hover) {
     #xp_close:hover{
         opacity: 1;
+    }
+    .code_btn:hover {
+        opacity: 0.75;
     }
 }
 @media screen and (min-width: 1067px) {

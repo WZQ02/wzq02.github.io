@@ -6,21 +6,21 @@
             style="background-image: url('./assets/images/thumb/testpilot.webp')">
                 <div class="sc_i_title">testpilot</div>
             </div></a><br>
-            一个基于现代 QQ 机器人框架的赛博生命体。
+            一个基于现代 QQ 机器人框架的赛博生命体。<a href="https://github.com/WZQ02/testpilot-qqbot">&nbsp;&nbsp;<div class="code_btn"></div></a>
         </p>
         <p>
             <a href="https://play.wzq02.top/player"><div class="sc_item"
             style="background-image: url('./assets/images/thumb/stmtv.webp')">
                 <div class="sc_i_title" style="font-kerning:none">sometroublemaker.TV</div>
             </div></a><br>
-            一个可以发弹幕的自建视频直播服务。
+            一个可以发弹幕的自建视频直播服务。<a href="https://github.com/WZQ02/sometroublemaker.TV">&nbsp;&nbsp;<div class="code_btn"></div></a>
         </p>
         <p>
             <a href="https://bili-vod.wzq02.top/"><div class="sc_item"
             style="background-image: url('./assets/images/thumb/bvod.webp')">
                 <div class="sc_i_title">bilibili 直播弹幕互动网页</div>
             </div></a><br>
-            可以与 B 站直播间弹幕互动的小网页。
+            可以与 B 站直播间弹幕互动的小网页。<a href="https://github.com/WZQ02/bili-vod">&nbsp;&nbsp;<div class="code_btn"></div></a>
         </p>
     </div>
 </div>

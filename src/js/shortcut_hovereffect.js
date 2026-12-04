@@ -68,4 +68,8 @@ function sche_init() {
             }
         })
     }
+
+    document.querySelectorAll('.code_btn').forEach(el => {
+        el.title = '查看源代码';
+    });
 }
